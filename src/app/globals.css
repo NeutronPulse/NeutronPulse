@@ -1,0 +1,276 @@
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/effect-coverflow";
+
+/* Base CSS variables — warm theme is default */
+:root,
+[data-theme="warm"] {
+  --c-ink: #3d2b1f;
+  --c-ink-light: #7a6450;
+  --c-ink-muted: #b8a590;
+  --c-accent: #c67a3a;
+  --c-accent-dim: #a06028;
+  --c-accent-light: #e8c49a;
+  --c-surface: #fff;
+  --c-bg: #fdf8f1;
+  --c-border: #e8ddd0;
+  --c-shadow: rgba(120, 80, 40, 0.06);
+}
+
+[data-theme="japanese"] {
+  --c-ink: #2d3a2d;
+  --c-ink-light: #5a7a5a;
+  --c-ink-muted: #8aaa8a;
+  --c-accent: #7a9a6a;
+  --c-accent-dim: #5a7a4a;
+  --c-accent-light: #b8d4a8;
+  --c-surface: #fff;
+  --c-bg: #f5f2ec;
+  --c-border: #d8e0d0;
+  --c-shadow: rgba(80, 100, 60, 0.05);
+}
+
+[data-theme="dark"] {
+  --c-ink: #e2d5c1;
+  --c-ink-light: #a8a8b8;
+  --c-ink-muted: #6a6a7a;
+  --c-accent: #e8a555;
+  --c-accent-dim: #c88030;
+  --c-accent-light: #f0c480;
+  --c-surface: #16213e;
+  --c-bg: #1a1a2e;
+  --c-border: #2a2a4a;
+  --c-shadow: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="rose"] {
+  --c-ink: #4a2d3d;
+  --c-ink-light: #8b5d6e;
+  --c-ink-muted: #c49ba8;
+  --c-accent: #c47a8b;
+  --c-accent-dim: #a05a6b;
+  --c-accent-light: #e8bcc4;
+  --c-surface: #fff;
+  --c-bg: #fdf5f7;
+  --c-border: #edd5db;
+  --c-shadow: rgba(160, 80, 100, 0.05);
+}
+
+[data-theme="ocean"] {
+  --c-ink: #1d3440;
+  --c-ink-light: #4a6d80;
+  --c-ink-muted: #8aaabb;
+  --c-accent: #5a9ab5;
+  --c-accent-dim: #3a7a95;
+  --c-accent-light: #a8d4e0;
+  --c-surface: #fff;
+  --c-bg: #f2f7f9;
+  --c-border: #d0e4ec;
+  --c-shadow: rgba(60, 120, 160, 0.05);
+}
+
+[data-theme="forest"] {
+  --c-ink: #2d3a28;
+  --c-ink-light: #5a6e50;
+  --c-ink-muted: #9aaa90;
+  --c-accent: #6a9a50;
+  --c-accent-dim: #4a7a30;
+  --c-accent-light: #b4d4a0;
+  --c-surface: #fff;
+  --c-bg: #f5f8f2;
+  --c-border: #d8e8d0;
+  --c-shadow: rgba(60, 120, 40, 0.05);
+}
+
+[data-theme="sunset"] {
+  --c-ink: #4a3020;
+  --c-ink-light: #8b6040;
+  --c-ink-muted: #c4a080;
+  --c-accent: #d4844a;
+  --c-accent-dim: #b46430;
+  --c-accent-light: #e8c4a0;
+  --c-surface: #fff;
+  --c-bg: #fdf6f0;
+  --c-border: #edd8c4;
+  --c-shadow: rgba(180, 100, 40, 0.06);
+}
+
+[data-theme="lavender"] {
+  --c-ink: #2d2d4a;
+  --c-ink-light: #5d5d80;
+  --c-ink-muted: #9a9abb;
+  --c-accent: #7a7ac4;
+  --c-accent-dim: #5a5aa4;
+  --c-accent-light: #b8b8e8;
+  --c-surface: #fff;
+  --c-bg: #f5f4fd;
+  --c-border: #d8d6ee;
+  --c-shadow: rgba(80, 60, 160, 0.05);
+}
+
+[data-theme="coffee"] {
+  --c-ink: #3d2820;
+  --c-ink-light: #7a5040;
+  --c-ink-muted: #b89080;
+  --c-accent: #a08060;
+  --c-accent-dim: #806040;
+  --c-accent-light: #d4c0a0;
+  --c-surface: #fff;
+  --c-bg: #faf6f2;
+  --c-border: #e8ddd0;
+  --c-shadow: rgba(100, 60, 30, 0.05);
+}
+
+[data-theme="mint"] {
+  --c-ink: #1d3a30;
+  --c-ink-light: #3d6e5a;
+  --c-ink-muted: #80b8a0;
+  --c-accent: #5aaf8a;
+  --c-accent-dim: #3a8f6a;
+  --c-accent-light: #a0e4c0;
+  --c-surface: #fff;
+  --c-bg: #f2faf6;
+  --c-border: #d0eee0;
+  --c-shadow: rgba(40, 140, 90, 0.05);
+}
+
+/* Font variables */
+[data-font="serif"] {
+  --f-body: "Noto Sans SC", system-ui, sans-serif;
+  --f-heading: "Noto Serif SC", Georgia, serif;
+}
+
+[data-font="handwriting"] {
+  --f-body: "Ma Shan Zheng", cursive, sans-serif;
+  --f-heading: "Ma Shan Zheng", cursive, serif;
+}
+
+[data-font="modern"] {
+  --f-body: "Noto Sans SC", system-ui, sans-serif;
+  --f-heading: "Noto Sans SC", system-ui, sans-serif;
+}
+
+/* Tailwind color aliases */
+@theme inline {
+  --color-ink: var(--c-ink);
+  --color-ink-light: var(--c-ink-light);
+  --color-ink-muted: var(--c-ink-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-dim: var(--c-accent-dim);
+  --color-accent-light: var(--c-accent-light);
+  --color-surface: var(--c-surface);
+  --color-bg: var(--c-bg);
+  --color-border: var(--c-border);
+  --font-serif: var(--f-heading);
+  --font-sans: var(--f-body);
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.swiper {
+  width: 100%;
+  height: 100dvh;
+}
+
+.swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ProseMirror {
+  outline: none;
+  min-height: 260px;
+  color: var(--c-ink);
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: var(--c-ink-muted);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin: 1rem 0;
+  cursor: pointer;
+}
+
+.ProseMirror h2,
+.ProseMirror h3 {
+  font-family: var(--f-heading);
+  color: var(--c-ink);
+}
+
+.ProseMirror blockquote {
+  border-left: 3px solid var(--c-accent);
+  padding-left: 1rem;
+  color: var(--c-ink-light);
+  font-style: italic;
+}
+
+.ProseMirror a {
+  color: var(--c-accent);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-breathe {
+  animation: breathe 2.5s ease-in-out infinite;
+}
+
+/* Cover screen animation */
+@keyframes coverFadeIn {
+  from { opacity: 0; transform: scale(1.05); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes coverExit {
+  from { opacity: 1; transform: translateX(0) rotateY(0); }
+  to { opacity: 0; transform: translateX(-30%) rotateY(-15deg); }
+}
+
+/* Lightbox */
+@keyframes lbFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Grid view */
+@keyframes gridIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
